@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Seller Dashboard | Tranzit.ug</title>
+  <meta name="description" content="Tranzit.ug — Uganda's online marketplace. Products stocked in Uganda, nationwide delivery, MTN/Airtel Mobile Money and cash on delivery.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: Arial, sans-serif; background: #f7f8f6; color: #123c27; }
@@ -66,6 +70,15 @@
 </header>
 
 <div class="container">
+  <div class="card">
+    <h2>Selling on Tranzit.ug</h2>
+    <p>Reach customers in Kampala, Wakiso and across Uganda. Buyers pay by MTN Mobile Money, Airtel Money, or Cash on Delivery, and delivery fees are shown to buyers before they pay.</p>
+    <p><strong>Seller fees and payout arrangements</strong> are confirmed with each seller before they start selling. Contact us on
+    <a href="https://wa.me/256759870704" target="_blank" rel="noopener">WhatsApp +256 759 870 704</a> or
+    <a href="mailto:Walakirae@gmail.com">Walakirae@gmail.com</a> for current seller terms.
+    Tranzit.ug, New Pioneer Mall, Kampala.</p>
+    <p><a href="sell.html">About selling</a> · <a href="delivery.html">Delivery</a> · <a href="returns.html">Returns (7 days)</a></p>
+  </div>
   <div id="loading" class="card">Checking your account...</div>
 
   <div id="notLoggedIn" class="card hidden">
@@ -353,7 +366,7 @@
 
     list.innerHTML = data.map(p => `
       <div class="product-item">
-      ${p.image_url ? `<img src="${p.image_url}" alt="Product image" style="width:100%;height:180px;object-fit:cover;border-radius:10px;margin-bottom:10px;">` : ''}
+      ${p.image_url ? `<img src="${p.image_url}" alt="Product image" style="width:100%;height:180px;object-fit:contain;background:#f8f8f8;border-radius:10px;margin-bottom:10px;">` : ''}
         <div>
           <strong>${p.name}</strong>
           <span>UGX ${Number(p.price).toLocaleString()} • ${p.category || 'Other'}</span>
@@ -479,5 +492,7 @@ ${o.is_test ? '<span style="color:#c0392b;font-weight:bold;">🧪 TEST ORDER —
   }
   init();
 </script>
+<footer id="siteFooter"></footer>
+<script src="common.js"></script>
 </body>
 </html>

@@ -3,254 +3,277 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Checkout on Tranzit.ug — delivery across Uganda, MTN/Airtel Mobile Money and cash on delivery.">
   <title>Checkout | Tranzit.ug</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
   <style>
-    .checkout-page {
-      max-width: 900px;
-      margin: 40px auto;
-      padding: 20px;
-    }
-
-    .checkout-box {
-      background: white;
-      border: 1px solid #ddd;
-      border-radius: 16px;
-      padding: 25px;
-      margin-bottom: 20px;
-    }
-
-    .checkout-box h2 {
-      margin-top: 0;
-    }
-
-    .checkout-box label {
-      display: block;
-      font-weight: 600;
-      margin: 15px 0 6px;
-    }
-
-    .checkout-box input,
-    .checkout-box select {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      box-sizing: border-box;
-      font-size: 16px;
-    }
-
-    .checkout-total {
-      display: flex;
-      justify-content: space-between;
-      font-size: 20px;
-      font-weight: bold;
-      margin-top: 20px;
-    }
-
-    .place-order-btn {
-      width: 100%;
-      border: 0;
-      border-radius: 10px;
-      padding: 15px;
-      margin-top: 20px;
-      background: #08783f;
-      color: white;
-      font-size: 17px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .back-link {
-      display: inline-block;
-      margin-bottom: 20px;
-      color: #08783f;
-      text-decoration: none;
-      font-weight: 600;
-    }
+    .checkout-page{max-width:900px;margin:40px auto;padding:20px}
+    .checkout-box{background:white;border:1px solid #ddd;border-radius:16px;padding:25px;margin-bottom:20px}
+    .checkout-box h2{margin-top:0}
+    .checkout-box label{display:block;font-weight:600;margin:15px 0 6px}
+    .checkout-box input,.checkout-box select{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:16px}
+    .checkout-box label.radio{display:flex;gap:10px;align-items:center;font-weight:600;border:1px solid #dde2de;border-radius:10px;padding:13px;margin:10px 0;cursor:pointer}
+    .checkout-box label.radio input{width:auto}
+    .checkout-box label.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;line-height:1.5}
+    .checkout-box label.check input{width:auto;margin-top:4px}
+    .summary-row{display:flex;justify-content:space-between;gap:20px;padding:8px 0}
+    .checkout-total{display:flex;justify-content:space-between;font-size:20px;font-weight:bold;margin-top:16px;border-top:1px solid #eee;padding-top:16px}
+    .place-order-btn{width:100%;border:0;border-radius:10px;padding:15px;margin-top:20px;background:#08783f;color:white;font-size:17px;font-weight:bold;cursor:pointer}
+    .place-order-btn:disabled{opacity:.6;cursor:not-allowed}
+    .back-link{display:inline-block;margin-bottom:20px;color:#08783f;text-decoration:none;font-weight:600}
+    .note{background:#f7fbf8;border:1px dashed #1f6b4a;border-radius:12px;padding:14px 16px;line-height:1.6;margin-top:16px}
+    .note a{color:#0d6b3c;font-weight:800}
+    .order-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eee}
+    .order-item img{width:52px;height:52px;object-fit:contain;background:#f8f8f8;border-radius:10px}
+    .order-item .grow{flex:1}
   </style>
 </head>
-
 <body>
+<header>
+  <a class="brand" href="index.html">tranzit<span>.ug</span></a>
+  <div class="actions">
+    <button onclick="window.location.href='account.html'">👤 Account</button>
+    <button onclick="window.location.href='index.html'">🛒 Cart <b id="cartCount">0</b></button>
+  </div>
+</header>
 
-  <main class="checkout-page">
+<main class="checkout-page">
+  <a class="back-link" href="index.html">← Back to shopping</a>
+  <h1>Checkout</h1>
 
-    <a class="back-link" href="index.html">← Back to shopping</a>
+  <section class="checkout-box">
+    <h2>Delivery details</h2>
+    <label for="buyerName">Full name</label>
+    <input id="buyerName" type="text" placeholder="e.g. Farouk Walakira" autocomplete="name">
 
-    <h1>Checkout</h1>
+    <label for="deliveryPhone">Delivery phone (WhatsApp number)</label>
+    <input id="deliveryPhone" type="tel" placeholder="e.g. 0759 870 704" autocomplete="tel">
 
-    <section class="checkout-box">
-      <h2>Delivery details</h2>
+    <label for="deliveryZone">Delivery zone</label>
+    <select id="deliveryZone">
+      <option value="">Select your delivery zone</option>
+      <option value="kampala">Kampala — UGX 2,500 (6am–10pm)</option>
+      <option value="wakiso">Wakiso — UGX 2,800 (6am–10pm)</option>
+      <option value="major">Major town — UGX 15,000 (2–3 days)</option>
+      <option value="other">Other district — UGX 25,000 (3–4 days)</option>
+      <option value="remote">Remote / island district — fee confirmed on WhatsApp before payment</option>
+    </select>
+    <p id="zoneHint" style="color:#52665a;line-height:1.5"></p>
 
-      <label for="deliveryPhone">Delivery phone</label>
-      <input
-        id="deliveryPhone"
-        type="tel"
-        placeholder="e.g. 0751234567"
-      >
+    <label for="deliveryTown">District / town</label>
+    <input id="deliveryTown" type="text" placeholder="e.g. Kampala, Jinja, Mbarara, Gulu">
 
-      <label for="deliveryLocation">Delivery location</label>
-      <input
-        id="deliveryLocation"
-        type="text"
-        placeholder="e.g. Ndejje Zanta"
-      >
-    </section>
+    <label for="deliveryLocation">Area / landmark</label>
+    <input id="deliveryLocation" type="text" placeholder="e.g. Ntinda, near the trading centre">
+  </section>
 
-    <section class="checkout-box">
-      <h2>Payment method</h2>
+  <section class="checkout-box">
+    <h2>How would you like to pay?</h2>
+    <label class="radio"><input type="radio" name="paymentMethod" value="MTN" checked> MTN Mobile Money</label>
+    <label class="radio"><input type="radio" name="paymentMethod" value="AIRTEL"> Airtel Money</label>
+    <label class="radio"><input type="radio" name="paymentMethod" value="COD"> Cash on Delivery</label>
 
-      <label for="paymentNetwork">Mobile Money network</label>
-      <select id="paymentNetwork">
-        <option value="">Select network</option>
-        <option value="MTN">MTN Mobile Money</option>
-        <option value="AIRTEL">Airtel Money</option>
-      </select>
-
+    <div id="momoFields">
       <label for="paymentNumber">Mobile Money number</label>
-      <input
-        id="paymentNumber"
-        type="tel"
-        placeholder="Number you will pay from"
-      >
-    </section>
+      <input id="paymentNumber" type="tel" placeholder="Number you will pay from, e.g. 0759 870 704">
+    </div>
+    <div class="note">
+      If you pay by Mobile Money, you will get a prompt on your phone to approve payment.
+      <strong>Do not share your PIN with anyone — Tranzit.ug will never ask for it.</strong><br>
+      Questions? WhatsApp <a href="https://wa.me/256759870704" target="_blank" rel="noopener">+256 759 870 704</a>
+      or email <a href="mailto:Walakirae@gmail.com">Walakirae@gmail.com</a> (6am–10pm).
+    </div>
+  </section>
 
-    <section class="checkout-box">
-      <h2>Order summary</h2>
+  <section class="checkout-box">
+    <h2>Order summary</h2>
+    <div id="orderItems"></div>
+    <div class="summary-row"><span>Subtotal</span><strong id="subtotal">UGX 0</strong></div>
+    <div class="summary-row"><span>Delivery</span><strong id="deliveryFee">Select zone</strong></div>
+    <div class="checkout-total"><span>Total</span><span id="checkoutTotal">UGX 0</span></div>
+    <label class="check" style="margin-top:18px">
+      <input type="checkbox" id="agreeTerms">
+      <span>I agree to the <a href="terms.html" target="_blank">Terms</a>,
+      <a href="delivery.html" target="_blank">Delivery</a> and
+      <a href="returns.html" target="_blank">Returns (7 days)</a> policies.</span>
+    </label>
+    <button class="place-order-btn" type="button" id="placeOrderBtn">Place order</button>
+    <p style="color:#52665a;line-height:1.55">After placing your order, we will call or WhatsApp you to confirm your delivery details and time.</p>
+  </section>
+</main>
 
-      <div id="orderItems"></div>
-
-      <div class="checkout-total">
-        <span>Total</span>
-        <span id="checkoutTotal">UGX 0</span>
-      </div>
-
-      <button
-        class="place-order-btn"
-        type="button"
-        id="placeOrderBtn"
-      >
-        Place order
-      </button>
-    </section>
-
-  </main>
-
-  <script>
+<footer id="siteFooter"></footer>
+<script src="common.js"></script>
+<script>
     const SUPABASE_URL = "https://mvqzrkaxuthhkicclfaf.supabase.co";
     const SUPABASE_KEY = "sb_publishable_8iaoevUboXIPBkja1GvozA_SCI5-m8f";
     const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    const cart = JSON.parse(localStorage.getItem("tranzitCart") || "[]");
-    const fmt = n => "UGX " + Number(n).toLocaleString();
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem("tranzitCart") || "[]"); } catch (e) { cart = []; }
+    const fmt = n => "UGX " + Number(n || 0).toLocaleString();
+    const esc = window.escapeHtml;
 
-    const orderItems = document.getElementById("orderItems");
+    const ZONES = {
+      kampala: { label: "Kampala", fee: 2500, time: "Delivery between 6am and 10pm." },
+      wakiso:  { label: "Wakiso", fee: 2800, time: "Delivery between 6am and 10pm." },
+      major:   { label: "Major town", fee: 15000, time: "Delivery in 2–3 days. Major towns include Jinja, Mbale, Mbarara, Masaka, Gulu, Lira, Soroti, Fort Portal, Hoima, Arua, Kabale and Tororo." },
+      other:   { label: "Other district", fee: 25000, time: "Delivery in 3–4 days." },
+      remote:  { label: "Remote / island district", fee: null, time: "Delivery fee is confirmed on WhatsApp before payment. Choose Cash on Delivery, or WhatsApp us first on +256 759 870 704." }
+    };
 
-    if (!cart.length) {
-      orderItems.innerHTML = "<p>Your cart is empty.</p>";
-    } else {
-      orderItems.innerHTML = cart.map(item => `
-        <div style="
-          display:flex;
-          justify-content:space-between;
-          gap:20px;
-          padding:12px 0;
-          border-bottom:1px solid #eee;
-        ">
-          <span>${item.name} × ${item.qty || 1}</span>
-          <strong>${fmt(item.price * (item.qty || 1))}</strong>
-        </div>
-      `).join("");
+    const subtotal = cart.reduce((sum, item) => sum + Number(item.price || 0) * (Number(item.qty) || 1), 0);
+
+    function selectedZone() {
+      return ZONES[document.getElementById("deliveryZone").value] || null;
+    }
+    function deliveryFee() {
+      const z = selectedZone();
+      return z && z.fee !== null ? z.fee : 0;
+    }
+    function grandTotal() { return subtotal + deliveryFee(); }
+    function paymentMethod() {
+      const r = document.querySelector('input[name="paymentMethod"]:checked');
+      return r ? r.value : "MTN";
     }
 
-    const total = cart.reduce(
-      (sum, item) => sum + item.price * (item.qty || 1),
-      0
-    );
-
-    document.getElementById("checkoutTotal").textContent = fmt(total);
+    function renderSummary() {
+      const orderItems = document.getElementById("orderItems");
+      orderItems.innerHTML = cart.length
+        ? cart.map(item => `
+          <div class="order-item">
+            ${item.image ? `<img src="${esc(item.image)}" alt="">` : '<span style="font-size:28px">📦</span>'}
+            <span class="grow">${esc(item.name)} × ${Number(item.qty) || 1}</span>
+            <strong>${fmt(Number(item.price || 0) * (Number(item.qty) || 1))}</strong>
+          </div>`).join("")
+        : "<p>Your cart is empty. <a href='index.html'>Browse products</a></p>";
+      document.getElementById("subtotal").textContent = fmt(subtotal);
+      const z = selectedZone();
+      document.getElementById("deliveryFee").textContent = !z
+        ? "Select zone"
+        : (z.fee === null ? "Confirmed on WhatsApp" : fmt(z.fee));
+      document.getElementById("checkoutTotal").textContent = fmt(grandTotal()) +
+        (z && z.fee === null ? " + delivery (to confirm)" : "");
+      document.getElementById("zoneHint").textContent = z ? z.time : "";
+      document.getElementById("momoFields").style.display =
+        paymentMethod() === "COD" ? "none" : "block";
+      syncCartBadge();
+    }
+    document.getElementById("deliveryZone").addEventListener("change", renderSummary);
+    document.querySelectorAll('input[name="paymentMethod"]').forEach(r =>
+      r.addEventListener("change", renderSummary));
+    renderSummary();
 
     document.getElementById("placeOrderBtn").onclick = async function () {
+      const btn = document.getElementById("placeOrderBtn");
+      const name = document.getElementById("buyerName").value.trim();
       const phone = document.getElementById("deliveryPhone").value.trim();
-      const location = document.getElementById("deliveryLocation").value.trim();
-      const network = document.getElementById("paymentNetwork").value;
+      const zoneKey = document.getElementById("deliveryZone").value;
+      const zone = selectedZone();
+      const town = document.getElementById("deliveryTown").value.trim();
+      const landmark = document.getElementById("deliveryLocation").value.trim();
+      const method = paymentMethod();
       const momo = document.getElementById("paymentNumber").value.trim();
 
-      if (!phone || !location || !network || !momo) {
-        alert("Please complete all delivery and payment details.");
+      if (!cart.length) { alert("Your cart is empty."); return; }
+      if (!name || !phone || !zone || !town || !landmark) {
+        alert("Please complete your name, phone, delivery zone, district/town and area/landmark.");
+        return;
+      }
+      if (method !== "COD" && !momo) {
+        alert("Please enter the Mobile Money number you will pay from, or choose Cash on Delivery.");
+        return;
+      }
+      if (zone.fee === null && method !== "COD") {
+        alert("For remote/island districts, delivery is confirmed on WhatsApp before payment. Please choose Cash on Delivery, or WhatsApp us first on +256 759 870 704.");
+        return;
+      }
+      if (!document.getElementById("agreeTerms").checked) {
+        alert("Please agree to the Terms, Delivery and Returns policies.");
         return;
       }
 
-      const { data: { session } } = await supabaseClient.auth.getSession();
-      const user = session?.user;
+      const total = grandTotal();
+      // Extra delivery details are encoded in buyer_location (existing column)
+      // so no backend schema change is needed.
+      const location = [
+        "Zone: " + zone.label,
+        "District/town: " + town,
+        "Area/landmark: " + landmark,
+        "Delivery fee: " + (zone.fee === null ? "to confirm on WhatsApp" : fmt(zone.fee)),
+        "Subtotal: " + fmt(subtotal)
+      ].join(" | ");
 
-  if (!user) {
-        alert("Please log in before placing your order.");
-        window.location.href = "account.html";
-        return;
+      btn.disabled = true;
+      btn.textContent = "Placing order...";
+      try {
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        const user = session?.user;
+        if (!user) {
+          alert("Please log in before placing your order.");
+          window.location.href = "account.html";
+          return;
+        }
+
+        const { data: order, error: orderError } = await supabaseClient
+          .from("orders")
+          .insert({
+            buyer_id: user.id,
+            buyer_name: name,
+            buyer_phone: phone,
+            buyer_location: location,
+            total: total,
+            status: "pending",
+            payment_method: method,
+            payment_phone: method === "COD" ? phone : momo,
+            payment_status: "unpaid",
+            buyer_paid: false,
+            is_test: false
+          })
+          .select()
+          .single();
+
+        if (orderError) {
+          alert("Order could not be created: " + orderError.message);
+          return;
+        }
+
+        const items = cart.map(item => ({
+          order_id: order.id,
+          product_id: item.id,
+          product_name: item.name,
+          price: item.price,
+          quantity: Number(item.qty) || 1
+        }));
+        const { error: itemError } = await supabaseClient
+          .from("order_items")
+          .insert(items);
+        if (itemError) {
+          alert(itemError.message);
+          return;
+        }
+
+        if (method === "COD") {
+          localStorage.removeItem("tranzitCart");
+          alert("Order placed! Thank you for ordering on Tranzit.ug.\n\n" +
+            "Total to pay on delivery: " + fmt(total) +
+            (zone.fee === null ? " plus delivery, which we will confirm on WhatsApp." : ".") +
+            "\nWe will call or WhatsApp you to confirm your delivery details and time.\n" +
+            "Need help? WhatsApp +256 759 870 704.");
+          window.location.href = "account.html";
+          return;
+        }
+
+        // Start Flutterwave Mobile Money payment (existing integration, amount now includes delivery)
+        await startFlutterwavePayment(order.id, total, user.email, momo, method);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Place order";
       }
+    };
 
-      const { data: order, error: orderError } = await supabaseClient
-        .from("orders")
-        .insert({
-          buyer_id: user.id,
-          buyer_name: user.email,
-          buyer_phone: phone,
-          buyer_location: location,
-          total: total,
-          status: "pending",
-          payment_method: network,
-          payment_phone: momo,
-          payment_status: "unpaid",
-          buyer_paid: false,
-          is_test: true
-        })
-        .select()
-        .single();
-
-      if (orderError) {
-        alert("Order could not be created: " + orderError.message);
-        return;
-      }
-console.log("orderError:", orderError);
-console.log("order data:", order);
-      const items = cart.map(item => ({
-        order_id: order.id,
-        product_id: item.id,
-        product_name: item.name,
-        price: item.price,
-        quantity: item.qty || 1
-      }));
-
-      const { error: itemError } = await supabaseClient
-        .from("order_items")
-        .insert(items);
-
-      if (itemError) {
-        alert(itemError.message);
-        return;
-      }
-
-    
- 
-
-
-
-// Start Flutterwave Mobile Money payment
-console.log("Order created:", order);
-console.log("Order ID being sent:", order.id);
-      await startFlutterwavePayment(
-  order.id,
-  total,
-user.email,
-  momo,
-  network
-);
-
-
-    }
 async function startFlutterwavePayment(orderId, amount, email, phone, network) {
 const ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im12cXpya2F4dXRoaGtpY2NsZmFmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAwODA4OTgsImV4cCI6MjEwNTY1Njg5OH0.I9hyJgYbis1aBTVZXUs1ndQ3HNlIIwLzSsSGvE15yTo";
   const FUNCTION_URL = "https://mvqzrkaxuthhkicclfaf.supabase.co/functions/v1/create-payment";
@@ -284,15 +307,17 @@ const res = await fetch(FUNCTION_URL, {
   if (data.ok && data.charge && data.charge.data) {
     const note = data.charge.data.next_action?.payment_instruction?.note
       || "Please check your phone and authorize the payment.";
-    alert("Payment started.\n\n" + note);
+    alert("Payment started.\n\n" + note +
+      "\n\nWe will call or WhatsApp you to confirm delivery. Need help? WhatsApp +256 759 870 704.");
+    localStorage.removeItem("tranzitCart");
     return data;
   } else {
-    alert("Payment failed: " + (data.error || "Unknown error"));
+    alert("Payment failed: " + (data.error || "Unknown error") +
+      "\nYour order was saved as unpaid. WhatsApp us on +256 759 870 704 for help.");
     console.error(data);
     return null;
   }
 }
-  </script>
-
+</script>
 </body>
 </html>

@@ -127,3 +127,53 @@
 #products .product button {
   margin-top: auto;
 }
+
+/* --- Tranzit.ug launch fixes --- */
+.trust-strip{background:#fff;border:1px solid #e4e8e4;border-radius:16px;padding:16px 20px;margin:22px 0;line-height:1.7;text-align:center}
+.trust-strip a{color:#0d6b3c;font-weight:800}
+.delivery-banner{background:#eef7f0;border:1px solid #cfe6d6;border-radius:22px;padding:28px;margin:28px 0;line-height:1.65}
+.delivery-banner h2{margin-top:0}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:18px 0 30px}
+.why-grid article{background:#fff;border:1px solid #e4e8e4;border-radius:18px;padding:20px;line-height:1.55}
+.why-grid h3{margin-top:0;color:#123c27}
+.help-strip{background:#fff;border:1px solid #e4e8e4;border-radius:18px;padding:24px;margin:28px 0;line-height:1.6}
+.help-strip a,.info-page a{color:#0d6b3c;font-weight:700}
+.btn-link{display:inline-block;background:#ff9a3d;color:#172018!important;text-decoration:none;font-weight:800;border-radius:12px;padding:13px 20px;margin:6px 8px 6px 0}
+.btn-link.secondary{background:#173f2a;color:#fff!important}
+.info-page{max-width:900px;margin:auto;padding:32px 5%;line-height:1.65}
+.info-page h1{color:#123c27}
+.table-wrap{overflow-x:auto}
+.info-table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+.info-table th,.info-table td{padding:13px 14px;border-bottom:1px solid #e7ece7;text-align:left;vertical-align:top}
+.info-table th{background:#0d6b3c;color:#fff}
+footer{flex-wrap:wrap;align-items:flex-start}
+.footer-links{display:flex;flex-wrap:wrap;gap:10px 20px;width:100%}
+.footer-links a{color:#fff;text-decoration:none;font-weight:700}
+.footer-links a:hover{text-decoration:underline}
+.footer-brand{display:flex;flex-direction:column;gap:5px}
+.footer-brand a{color:#ffd9b3}
+.whatsapp-float{position:fixed;right:16px;bottom:16px;z-index:40;background:#1faa55;color:#fff;text-decoration:none;font-weight:800;padding:13px 18px;border-radius:999px;box-shadow:0 8px 24px #0003}
+.tranzit-toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);background:#123c27;color:#fff;padding:13px 20px;border-radius:12px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}
+.tranzit-toast.show{opacity:1;transform:translate(-50%,0)}
+.skeleton{background:#fff;border:1px solid #e4e8e4;border-radius:18px;overflow:hidden}
+.skeleton .sk-pic{height:170px;background:linear-gradient(100deg,#eef2ee 40%,#f7faf7 50%,#eef2ee 60%);background-size:200% 100%;animation:sk 1.2s infinite}
+.skeleton .sk-line{height:14px;margin:14px;border-radius:7px;background:#eef2ee}
+.skeleton .sk-line.short{width:55%}
+@keyframes sk{from{background-position:180% 0}to{background-position:-20% 0}}
+.no-results{grid-column:1/-1;background:#fff;border:1px dashed #b9c9bd;border-radius:18px;padding:34px;text-align:center;line-height:1.6}
+.no-results button{background:#173f2a;color:#fff;border:0;border-radius:10px;padding:11px 18px;font-weight:800}
+.cart-row{align-items:center;gap:10px}
+.cart-thumb{width:52px;height:52px;object-fit:contain;background:#f8f8f8;border-radius:10px;flex:0 0 auto}
+.cart-row .cart-name{flex:1;min-width:0}
+.cart-controls{display:flex;align-items:center;gap:6px}
+.cart-controls button{width:30px;height:30px;border:1px solid #d9dfda;background:#fff;border-radius:8px;font-weight:800}
+.cart-remove{background:none;border:0;color:#c0392b;font-weight:700;padding:4px}
+.drawer .cart-note{color:#52665a;font-size:14px;line-height:1.5}
+.product-detail{max-width:900px;margin:auto;background:#fff;border:1px solid #e4e8e4;border-radius:22px;padding:26px;line-height:1.6}
+.product-detail img.main{width:100%;max-height:460px;object-fit:contain;background:#f8f8f8;border-radius:16px}
+.product-detail .price{font-size:26px}
+.qty-row{display:flex;align-items:center;gap:10px;margin:16px 0}
+.qty-row button{width:40px;height:40px;border:1px solid #d9dfda;background:#fff;border-radius:10px;font-size:18px;font-weight:800}
+.qty-row input{width:64px;padding:10px;border:1px solid #ccc;border-radius:10px;text-align:center;font-size:16px}
+.buy-box{background:#f7fbf8;border:1px dashed #1f6b4a;border-radius:14px;padding:16px 18px;margin:18px 0;line-height:1.65}
+.buy-box a{color:#0d6b3c;font-weight:800}
