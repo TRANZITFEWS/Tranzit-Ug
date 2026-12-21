@@ -133,7 +133,7 @@
       <option value="Other">Other</option>
     </select>
     <textarea id="prodDescription" placeholder="Product description"></textarea>
-<input id="prodImage" type="file" accept="image/*">
+<label>Product photos (select multiple)</label><input id="prodImage" type="file" accept="image/*" multiple>
     <button onclick="addProduct()">Save Product</button>
     <button onclick="hideAddProduct()" style="background:#666; margin-left:8px;">Cancel</button>
   </div>
@@ -286,27 +286,13 @@
       return;
     }
 
-    let image_url = null;
-    const file = fileInput.files && fileInput.files[0];
-
-    if (file) {
-      const ext = file.name.split('.').pop();
-      const filePath = currentUser.id + '/' + Date.now() + '.' + ext;
-      const { error: uploadError } = await supabaseClient.storage
-        .from('product-images')
-        .upload(filePath, file);
-
-      if (uploadError) {
-        msg.className = 'msg error';
-        msg.textContent = uploadError.message;
-        return;
-      }
-
-      const { data: pub } = supabaseClient.storage
-        .from('product-images')
-        .getPublicUrl(filePath);
-      image_url = pub.publicUrl;
-    }
+    let image_url = null; const urls=[];
+    for (const file of [...(fileInput.files||[])].slice(0,8)) {
+      const ext=file.name.split('.').pop(); const filePath=currentUser.id+'/'+Date.now()+'-'+urls.length+'.'+ext;
+      const {error:uploadError}=await supabaseClient.storage.from('product-images').upload(filePath,file);
+      if(uploadError){msg.className='msg error';msg.textContent=uploadError.message;return;}
+      urls.push(supabaseClient.storage.from('product-images').getPublicUrl(filePath).data.publicUrl);
+    } if(urls.length) image_url=urls.join(',');
 
     const editingId = document.getElementById('editingId').value;
     let error;
@@ -366,7 +352,7 @@
 
     list.innerHTML = data.map(p => `
       <div class="product-item">
-      ${p.image_url ? `<img src="${p.image_url}" alt="Product image" style="width:100%;height:180px;object-fit:contain;background:#f8f8f8;border-radius:10px;margin-bottom:10px;">` : ''}
+      ${p.image_url ? `<img src="${p.image_url.split(',')[0]}" alt="Product image" style="width:100%;height:180px;object-fit:contain;background:#f8f8f8;border-radius:10px;margin-bottom:10px;">` : ''}
         <div>
           <strong>${p.name}</strong>
           <span>UGX ${Number(p.price).toLocaleString()} • ${p.category || 'Other'}</span>
