@@ -44,7 +44,7 @@ async function loadProducts() {
     shop: (shopInfo[p.shop_id] && shopInfo[p.shop_id].name) || "Tranzit seller",
     shopLocation: (shopInfo[p.shop_id] && shopInfo[p.shop_id].location) || "",
     icon: "📦",
-    image: p.image_url || ""
+    image: (p.image_url||"").split(",")[0]
   }));
 
   productsLoaded = true;
