@@ -177,3 +177,5 @@ footer{flex-wrap:wrap;align-items:flex-start}
 .qty-row input{width:64px;padding:10px;border:1px solid #ccc;border-radius:10px;text-align:center;font-size:16px}
 .buy-box{background:#f7fbf8;border:1px dashed #1f6b4a;border-radius:14px;padding:16px 18px;margin:18px 0;line-height:1.65}
 .buy-box a{color:#0d6b3c;font-weight:800}
+
+.pic{overflow:hidden}.pic img{max-height:100%}
