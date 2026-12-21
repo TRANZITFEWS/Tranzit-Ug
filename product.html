@@ -69,8 +69,7 @@ async function loadProduct() {
     (product.name || '') + ' (UGX ' + Number(product.price || 0).toLocaleString() + ')');
   container.innerHTML = `
     <article class="product-detail">
-      ${product.image_url
-        ? `<img class="main" src="${esc(product.image_url)}" alt="${esc(product.name)}">`
+      ${product.image_url ? product.image_url.split(",").map(u=>`<img class="main" src="${esc(u.trim())}" alt="${esc(product.name)}">`).join("")
         : '<div class="pic" style="height:220px">📦</div>'}
       <p><small>${esc(product.category || 'Other')} · Stocked in Uganda</small></p>
       <h1>${esc(product.name)}</h1>
