@@ -120,13 +120,13 @@ function addFromPage() {
   }
   if (existing) {
     existing.qty = nextQty;
-    existing.image = currentProduct.image_url || existing.image || '';
+    existing.image = (currentProduct.image_url||"").split(",")[0] || existing.image || '';
   } else {
     saved.push({
       id: currentProduct.id, name: currentProduct.name,
       price: Number(currentProduct.price || 0), stock: stock,
       shop: currentShop ? currentShop.name : 'Tranzit seller',
-      image: currentProduct.image_url || '', icon: '📦', qty: qty
+      image: (currentProduct.image_url||"").split(",")[0] || '', icon: '📦', qty: qty
     });
   }
   localStorage.setItem('tranzitCart', JSON.stringify(saved));
