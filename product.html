@@ -69,8 +69,8 @@ async function loadProduct() {
     (product.name || '') + ' (UGX ' + Number(product.price || 0).toLocaleString() + ')');
   container.innerHTML = `
     <article class="product-detail">
-      ${product.image_url ? product.image_url.split(",").map(u=>`<img class="main" src="${esc(u.trim())}" alt="${esc(product.name)}">`).join("")
-        : '<div class="pic" style="height:220px">📦</div>'}
+      <div style="display:flex;overflow-x:auto;scroll-snap-type:x mandatory">${product.image_url ? product.image_url.split(",").map(u=>`<img class="main" style="scroll-snap-align:start;flex:0 0 100%" src="${esc(u.trim())}" alt="${esc(product.name)}">`).join("")
+        : '<div class="pic" style="height:220px">📦</div>'}</div>
       <p><small>${esc(product.category || 'Other')} · Stocked in Uganda</small></p>
       <h1>${esc(product.name)}</h1>
       ${currentShop ? `<p>Sold by <strong>${esc(currentShop.name)}</strong>${currentShop.location ? ' · ' + esc(currentShop.location) : ''}</p>` : ''}
