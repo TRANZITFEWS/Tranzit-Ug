@@ -254,6 +254,7 @@
       msg.textContent = error.message;
       return;
     }
+  
 
     myShop = data;
     document.getElementById('createShopSection').classList.add('hidden');
@@ -264,11 +265,19 @@
       (data.location || '') + (data.phone ? ' • ' + data.phone : '');
   }
 
-  function showAddProduct() {
+  function  resetProductForm(){
+    ['editingId','prodName','prodPrice','prodDescription','prodImage'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('prodStock').value=1;
+    document.getElementById('prodCategory').selectedIndex=0;
+  }
+  
+    function showAddProduct() {
+      resetProductForm();
     document.getElementById('addProductSection').classList.remove('hidden');
   }
 
   function hideAddProduct() {
+    resetProductForm();
     document.getElementById('addProductSection').classList.add('hidden');
   }
   async function addProduct() {
@@ -326,18 +335,12 @@
     }
 
     msg.textContent = editingId ? 'Product updated!' : 'Product added successfully!';
-    document.getElementById('editingId').value = '';
-    msg.textContent = 'Product added successfully!';
-    document.getElementById('prodName').value = '';
-    document.getElementById('prodPrice').value = '';
-    document.getElementById('prodDescription').value = '';
-    fileInput.value = '';
-    loadMyProducts();
+    resetProductForm();loadMyProducts();
   }
 
   async function loadMyProducts() {
     if (!myShop) return;
-
+    
     const { data, error } = await supabaseClient
       .from('products')
       .select('*')
@@ -381,6 +384,7 @@
     document.getElementById('prodPrice').value = data.price || '';
     document.getElementById('prodCategory').value = data.category || 'Other';
     document.getElementById('prodDescription').value = data.description || '';
+    document.getElementById('prodStock').value=data.stock??1;
     document.getElementById('addProductSection').classList.remove('hidden');
     window.scrollTo(0, 0);
   }
