@@ -158,7 +158,7 @@
   let myShop = null;
 
   async function init() {
-    const { data: { user } } = await supabaseClient.auth.getUser();
+    const { data: { session } } = await supabaseClient.auth.getSession(); const user = session ? session.user : null;
     document.getElementById('loading').classList.add('hidden');
 
     if (!user) {
@@ -197,7 +197,7 @@
     const { data, error } = await supabaseClient
       .from('shops')
       .select('*')
-      .eq('owner_id', currentUser.id)
+      .eq('owner_id', currentUser.id).order('created_at', { ascending: true })
       .limit(1);
 
     if (error) {
