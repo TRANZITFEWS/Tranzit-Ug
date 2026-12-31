@@ -66,11 +66,11 @@
 <script>
   const SUPABASE_URL = 'https://mvqzrkaxuthhkicclfaf.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_8iaoevUboXIPBkja1GvozA_SCI5-m8f';
-  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } });
 
   // Check if already logged in
   async function checkUser() {
-    const { data: { user } } = await supabaseClient.auth.getUser();
+    const { data: { session } } = await supabaseClient.auth.getSession(); const user = session ? session.user : null;
     if (user) {
       showLoggedIn(user);
     }
@@ -188,7 +188,7 @@
     const { data } = await supabaseClient.auth.getUser();
     if (data.user) loadMyOrders(data.user.id);
   }
-  checkUser();
+  checkUser(); supabaseClient.auth.onAuthStateChange(function(event, session){ if(session && session.user){ setTimeout(checkUser, 0); } });
 </script>
 <footer id="siteFooter"></footer>
 <script src="common.js"></script>
